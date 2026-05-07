@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroPrecifica — Precificação Inteligente</title>
+  <meta name="description" content="Sistema de precificação inteligente para food trucks, hamburguerias, pizzarias e pequenos restaurantes." />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta property="og:title" content="ZeroPrecifica" />
+  <meta property="og:description" content="Precificação inteligente para o seu negócio de alimentação." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">ZeroPrecifica</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">▦</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="ingredientes">
+        <span class="nav-icon">🧂</span><span>Ingredientes</span>
+      </button>
+      <button class="nav-item" data-page="custos">
+        <span class="nav-icon">📊</span><span>Custos Fixos</span>
+      </button>
+      <button class="nav-item" data-page="taxas">
+        <span class="nav-icon">%</span><span>Taxas</span>
+      </button>
+      <button class="nav-item" data-page="produtos">
+        <span class="nav-icon">🍔</span><span>Produtos</span>
+      </button>
+      <button class="nav-item" data-page="relatorios">
+        <span class="nav-icon">📋</span><span>Relatórios</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span>v1.0 — Food Tech</span>
+    </div>
+  </aside>
+
+  <!-- ===== MOBILE HEADER ===== -->
+  <header class="mobile-header">
+    <button class="burger" id="burgerBtn">☰</button>
+    <span class="brand-name">ZeroPrecifica</span>
+    <span></span>
+  </header>
+
+  <!-- ===== OVERLAY ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main" id="main">
+
+    <!-- ========== DASHBOARD ========== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Visão geral do seu negócio</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+          <span class="kpi-label">Produtos Cadastrados</span>
+          <span class="kpi-value" id="kpiTotal">0</span>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label">Mais Lucrativo</span>
+          <span class="kpi-value" id="kpiBest">—</span>
+        </div>
+        <div class="kpi-card kpi-yellow">
+          <span class="kpi-label">Menor Margem</span>
+          <span class="kpi-value" id="kpiWorst">—</span>
+        </div>
+        <div class="kpi-card kpi-blue">
+          <span class="kpi-label">Lucro Médio</span>
+          <span class="kpi-value" id="kpiAvg">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Alertas -->
+      <div class="section-title">⚠️ Alertas Inteligentes</div>
+      <div id="alertsContainer" class="alerts-container">
+        <div class="empty-state-small">Nenhum alerta — seus produtos estão saudáveis 🎉</div>
+      </div>
+
+      <!-- Insights -->
+      <div class="section-title">💡 Insights Automáticos</div>
+      <div id="insightsContainer" class="insights-container">
+        <div class="empty-state-small">Cadastre produtos para receber insights personalizados.</div>
+      </div>
+
+      <!-- Mini tabela -->
+      <div class="section-title">📈 Seus Produtos</div>
+      <div class="table-wrap">
+        <table class="data-table" id="dashTable">
+          <thead>
+            <tr><th>Produto</th><th>Custo</th><th>Preço</th><th>Lucro</th><th>Margem</th><th>Status</th></tr>
+          </thead>
+          <tbody id="dashTableBody">
+            <tr><td colspan="6" class="empty-cell">Nenhum produto cadastrado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== INGREDIENTES ========== -->
+    <section class="page" id="page-ingredientes">
+      <div class="page-header">
+        <h1>Ingredientes</h1>
+        <p>Gerencie sua matéria-prima</p>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-title">➕ Novo Ingrediente</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome do ingrediente</label>
+            <input type="text" id="ingNome" placeholder="Ex: Queijo Mussarela" />
+          </div>
+          <div class="form-group">
+            <label>Unidade</label>
+            <select id="ingUnidade">
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="ml">ml</option>
+              <option value="l">litro</option>
+              <option value="un">unidade</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantidade comprada</label>
+            <input type="number" id="ingQtd" placeholder="Ex: 1" step="0.001" />
+          </div>
+          <div class="form-group">
+            <label>Preço pago (R$)</label>
+            <input type="number" id="ingPreco" placeholder="Ex: 28.00" step="0.01" />
+          </div>
+        </div>
+        <div class="custo-preview" id="ingCustoPreview">Custo unitário: —</div>
+        <div class="form-actions">
+          <button class="btn-primary" id="btnSalvarIng">Salvar Ingrediente</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="ingBusca" placeholder="🔍  Buscar ingrediente..." />
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Nome</th><th>Unidade</th><th>Qtd comprada</th><th>Preço pago</th><th>Custo unitário</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="ingTableBody">
+            <tr><td colspan="6" class="empty-cell">Nenhum ingrediente cadastrado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== CUSTOS FIXOS ========== -->
+    <section class="page" id="page-custos">
+      <div class="page-header">
+        <h1>Custos Fixos</h1>
+        <p>Despesas mensais do negócio</p>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-title">💼 Despesas Mensais</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Aluguel (R$)</label>
+            <input type="number" id="cfAluguel" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Energia (R$)</label>
+            <input type="number" id="cfEnergia" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Água (R$)</label>
+            <input type="number" id="cfAgua" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Internet (R$)</label>
+            <input type="number" id="cfInternet" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Funcionários (R$)</label>
+            <input type="number" id="cfFuncionarios" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Gás (R$)</label>
+            <input type="number" id="cfGas" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Manutenção (R$)</label>
+            <input type="number" id="cfManutencao" placeholder="0.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Outros (R$)</label>
+            <input type="number" id="cfOutros" placeholder="0.00" step="0.01" />
+          </div>
+        </div>
+        <div class="custo-preview" id="cfTotal">Total mensal: R$ 0,00</div>
+        <div class="form-group" style="margin-top:1rem">
+          <label>Quantidade de produtos vendidos/mês (estimativa)</label>
+          <input type="number" id="cfVendas" placeholder="Ex: 200" />
+        </div>
+        <div class="custo-preview" id="cfPorProduto">Custo fixo por produto: R$ 0,00</div>
+        <div class="form-actions">
+          <button class="btn-primary" id="btnSalvarCF">Salvar Custos Fixos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAXAS ========== -->
+    <section class="page" id="page-taxas">
+      <div class="page-header">
+        <h1>Taxas e Margens</h1>
+        <p>Configure seus percentuais</p>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-title">⚙️ Configurações de Taxa</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Maquininha (%)</label>
+            <input type="number" id="txMaquininha" placeholder="Ex: 2.99" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Taxa de delivery (%)</label>
+            <input type="number" id="txDelivery" placeholder="Ex: 5" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Comissão iFood (%)</label>
+            <input type="number" id="txIfood" placeholder="Ex: 12" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Margem de segurança (%)</label>
+            <input type="number" id="txSeguranca" placeholder="Ex: 5" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Desperdício estimado (%)</label>
+            <input type="number" id="txDesperdicio" placeholder="Ex: 3" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Margem de lucro padrão (%)</label>
+            <input type="number" id="txMargem" placeholder="Ex: 40" step="0.01" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="btnSalvarTaxas">Salvar Taxas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUTOS ========== -->
+    <section class="page" id="page-produtos">
+      <div class="page-header">
+        <h1>Produtos</h1>
+        <p>Ficha técnica e precificação</p>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-title">🍔 Cadastrar Produto</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome do produto</label>
+            <input type="text" id="prodNome" placeholder="Ex: Hambúrguer Artesanal" />
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="prodCategoria">
+              <option value="hamburguer">Hambúrguer</option>
+              <option value="pizza">Pizza</option>
+              <option value="doce">Doce</option>
+              <option value="bebida">Bebida</option>
+              <option value="lanche">Lanche</option>
+              <option value="prato">Prato</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Custo da embalagem (R$)</label>
+            <input type="number" id="prodEmbalagem" placeholder="Ex: 0.80" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Tempo de preparo (min)</label>
+            <input type="number" id="prodTempo" placeholder="Ex: 15" />
+          </div>
+        </div>
+
+        <!-- ingredientes dinâmicos -->
+        <div class="ing-section">
+          <div class="ing-section-header">
+            <span>🧂 Ingredientes</span>
+            <button class="btn-outline" id="btnAddIng">+ Adicionar</button>
+          </div>
+          <div id="ingList"></div>
+        </div>
+
+        <!-- resumo de custos -->
+        <div class="custo-resumo" id="prodResumo">
+          <div class="resumo-row"><span>Custo ingredientes</span><span id="rIngredientes">R$ 0,00</span></div>
+          <div class="resumo-row"><span>Custo embalagem</span><span id="rEmbalagem">R$ 0,00</span></div>
+          <div class="resumo-row"><span>Custo operacional</span><span id="rOperacional">R$ 0,00</span></div>
+          <div class="resumo-row"><span>Desperdício</span><span id="rDesperdicio">R$ 0,00</span></div>
+          <div class="resumo-row resumo-total"><span>Custo real total</span><span id="rTotal">R$ 0,00</span></div>
+        </div>
+
+        <!-- precificação -->
+        <div class="preco-section">
+          <div class="form-group">
+            <label>Margem de lucro (%)</label>
+            <input type="number" id="prodMargem" placeholder="Ex: 40" step="1" />
+          </div>
+          <div class="form-group">
+            <label>Preço médio concorrência (R$)</label>
+            <input type="number" id="prodConcorrencia" placeholder="Ex: 18.00" step="0.01" />
+          </div>
+        </div>
+
+        <!-- resultado -->
+        <div class="preco-resultado" id="prodResultado">
+          <div class="resultado-col">
+            <span class="resultado-label">Preço Técnico</span>
+            <span class="resultado-valor" id="resPrecoPadrao">—</span>
+          </div>
+          <div class="resultado-col">
+            <span class="resultado-label">Preço Psicológico</span>
+            <span class="resultado-valor accent" id="resPrecoPsico">—</span>
+          </div>
+          <div class="resultado-col">
+            <span class="resultado-label">Lucro Líquido</span>
+            <span class="resultado-valor" id="resLucro">—</span>
+          </div>
+          <div class="resultado-col">
+            <span class="resultado-label">Markup</span>
+            <span class="resultado-valor" id="resMarkup">—</span>
+          </div>
+        </div>
+
+        <!-- concorrência -->
+        <div class="concorrencia-badge" id="concBadge"></div>
+
+        <!-- Comparador com slider -->
+        <div class="slider-section">
+          <label>🎚️ Simular preço manualmente: <span id="sliderPrecoVal">R$ 0,00</span></label>
+          <input type="range" id="sliderPreco" min="0" max="200" step="0.5" value="0" />
+          <div class="slider-resultado" id="sliderResultado"></div>
+        </div>
+
+        <!-- Simulador promoção -->
+        <div class="promo-section">
+          <label>🏷️ Simulador de promoção — desconto:</label>
+          <div class="promo-btns">
+            <button class="promo-btn" data-desc="5">5%</button>
+            <button class="promo-btn" data-desc="10">10%</button>
+            <button class="promo-btn" data-desc="15">15%</button>
+            <button class="promo-btn" data-desc="20">20%</button>
+          </div>
+          <div class="promo-resultado" id="promoResultado"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" id="btnSalvarProd">Salvar Produto</button>
+          <button class="btn-outline" id="btnCancelarProd" style="display:none">Cancelar edição</button>
+        </div>
+      </div>
+
+      <!-- lista de produtos -->
+      <div class="section-title">Produtos Cadastrados</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Nome</th><th>Categoria</th><th>Custo</th><th>Preço Sugerido</th><th>Lucro</th><th>Margem</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="prodTableBody">
+            <tr><td colspan="7" class="empty-cell">Nenhum produto cadastrado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== RELATÓRIOS ========== -->
+    <section class="page" id="page-relatorios">
+      <div class="page-header">
+        <h1>Relatórios</h1>
+        <p>Análise completa dos seus produtos</p>
+      </div>
+
+      <div class="rel-actions">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="lucrativos">Mais Lucrativos</button>
+          <button class="filter-btn" data-filter="baixos">Menor Margem</button>
+          <button class="filter-btn" data-filter="risco">Em Risco</button>
+        </div>
+        <div class="export-btns">
+          <button class="btn-outline" id="btnImprimir">🖨️ Imprimir</button>
+          <button class="btn-primary" id="btnExportPDF">📄 Exportar PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="relTableWrap">
+        <table class="data-table" id="relTable">
+          <thead>
+            <tr><th>Produto</th><th>Categoria</th><th>Custo</th><th>Preço</th><th>Lucro</th><th>Margem</th><th>Status</th></tr>
+          </thead>
+          <tbody id="relTableBody">
+            <tr><td colspan="7" class="empty-cell">Nenhum produto encontrado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== MODAL CONFIRMAÇÃO ===== -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-title">⚠️ Confirmar exclusão</div>
+      <div class="modal-body">Tem certeza que deseja excluir este item?</div>
+      <div class="modal-actions">
+        <button class="btn-outline" id="modalCancelar">Cancelar</button>
+        <button class="btn-danger" id="modalConfirmar">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
